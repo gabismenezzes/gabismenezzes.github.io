@@ -6,9 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <meta name="description"
-          content="Gabriella Silva - Software Engineer and Full Stack Developer.">
+          content="Gabriella Silva - Software Engineer and Full Stack Developer."
+          data-i18n-content="metaDescription">
 
-    <title>Gabriella Silva | Software Engineer</title>
+    <title data-i18n="pageTitle">Gabriella Silva | Software Engineer</title>
 
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
@@ -21,14 +22,17 @@
             <a href="#home" class="logo">GS.</a>
 
             <div class="nav-links">
-                <a href="#about">About</a>
-                <a href="#skills">Skills</a>
-                <a href="#projects">Projects</a>
-                <a href="#experience">Experience</a>
-                <a href="#contact">Contact</a>
+                <a href="#about" data-i18n="navAbout">About</a>
+                <a href="#skills" data-i18n="navSkills">Skills</a>
+                <a href="#projects" data-i18n="navProjects">Projects</a>
+                <a href="#experience" data-i18n="navExperience">Experience</a>
+                <a href="#contact" data-i18n="navContact">Contact</a>
             </div>
 
-            <a href="#contact" class="nav-button">Let's talk!</a>
+            <div class="nav-actions">
+                <button class="language-toggle" type="button" aria-label="Mudar idioma para português" data-i18n-aria-label="switchToPortuguese">PT</button>
+                <a href="#contact" class="nav-button" data-i18n="navButton">Let's talk!</a>
+            </div>
         </nav>
     </header>
 
@@ -37,17 +41,17 @@
         <section id="home" class="hero container">
 
             <div class="hero-content">
-                <span class="eyebrow">
+                <span class="eyebrow" data-i18n="heroEyebrow">
                     SOFTWARE ENGINEER
                 </span>
 
                 <h1>
-                    Hi, I'm <span>Gabriella Silva.</span>
+                    <span data-i18n="heroGreeting">Hi, I'm</span> <span>Gabriella Silva.</span>
                     <br>
-                    I build software solutions.
+                    <span data-i18n="heroHeadline">I build software solutions.</span>
                 </h1>
 
-                <p>
+                <p data-i18n="heroDescription">
                     Full Stack Developer specializing in
                     .NET, backend engineering and modern
                     web technologies. Passionate about
@@ -55,11 +59,11 @@
                 </p>
 
                 <div class="hero-buttons">
-                    <a href="#projects" class="button primary">
+                    <a href="#projects" class="button primary" data-i18n="heroProjectsButton">
                         Explore my work
                     </a>
 
-                    <a href="#contact" class="button secondary">
+                    <a href="#contact" class="button secondary" data-i18n="heroContactButton">
                         Get in touch
                     </a>
                 </div>
@@ -84,11 +88,11 @@
 
         <section id="about" class="section container">
 
-            <span class="eyebrow">ABOUT ME</span>
+            <span class="eyebrow" data-i18n="aboutEyebrow">ABOUT ME</span>
 
-            <h2>Engineering with purpose.</h2>
+            <h2 data-i18n="aboutTitle">Engineering with purpose.</h2>
 
-            <p>
+            <p data-i18n="aboutDescription">
                 I'm a Software Developer with professional
                 experience building and maintaining software
                 applications, REST APIs and integrations.
@@ -107,39 +111,39 @@
 
         <section id="skills" class="section container">
 
-            <span class="eyebrow">TECHNICAL EXPERTISE</span>
+            <span class="eyebrow" data-i18n="skillsEyebrow">TECHNICAL EXPERTISE</span>
 
-            <h2>Technologies I work with.</h2>
+            <h2 data-i18n="skillsTitle">Technologies I work with.</h2>
 
             <div class="skills-grid">
 
                 <article class="skill-card">
-                    <h3>Backend</h3>
+                    <h3 data-i18n="backend">Backend</h3>
                     <p>C# · .NET · ASP.NET Core · Node.js · NestJS · REST APIs · GraphQL</p>
                 </article>
 
                 <article class="skill-card">
-                    <h3>Frontend</h3>
+                    <h3 data-i18n="frontend">Frontend</h3>
                     <p>Angular · React · Next.js · TypeScript · JavaScript</p>
                 </article>
 
                 <article class="skill-card">
-                    <h3>Databases</h3>
+                    <h3 data-i18n="databases">Databases</h3>
                     <p>SQL Server · PostgreSQL · MySQL</p>
                 </article>
 
                 <article class="skill-card">
-                    <h3>Architecture</h3>
+                    <h3 data-i18n="architecture">Architecture</h3>
                     <p>Clean Architecture · DDD · SOLID · TDD · Microservices</p>
                 </article>
 
                 <article class="skill-card">
-                    <h3>Cloud & DevOps</h3>
+                    <h3 data-i18n="cloudDevops">Cloud & DevOps</h3>
                     <p>AWS · Docker · Kubernetes · GitLab CI/CD · RabbitMQ</p>
                 </article>
 
                 <article class="skill-card">
-                    <h3>Artificial Intelligence</h3>
+                    <h3 data-i18n="artificialIntelligence">Artificial Intelligence</h3>
                     <p>LLM integrations · GitHub Copilot · Claude · ChatGPT</p>
                 </article>
 
@@ -149,21 +153,22 @@
 
         <section id="projects" class="section container">
 
-            <span class="eyebrow">SELECTED WORK</span>
+            <span class="eyebrow" data-i18n="projectsEyebrow">SELECTED WORK</span>
 
-            <h2>Featured projects.</h2>
+            <h2 data-i18n="projectsTitle">Featured projects.</h2>
 
             <div class="projects-grid">
 
                 <article class="project-card">
                     <div class="project-image">
                         <img src="assets/projects/dotnet-api.png"
-                             alt=".NET API project">
+                             alt=".NET API project"
+                             data-i18n-alt="apiImageAlt">
                     </div>
 
                     <div class="project-info">
-                        <h3>Enterprise REST API</h3>
-                        <p>
+                        <h3 data-i18n="apiTitle">Enterprise REST API</h3>
+                        <p data-i18n="apiDescription">
                             A backend application demonstrating
                             Clean Architecture, authentication,
                             validation and automated testing.
@@ -173,7 +178,7 @@
                         <a href="https://github.com/gabismenezzes"
                            target="_blank"
                            rel="noopener noreferrer">
-                            View project →
+                            <span data-i18n="viewProject">View project →</span>
                         </a>
                     </div>
                 </article>
@@ -181,12 +186,13 @@
                 <article class="project-card">
                     <div class="project-image">
                         <img src="assets/projects/fullstack-platform.png"
-                             alt="Full Stack platform">
+                             alt="Full Stack platform"
+                             data-i18n-alt="platformImageAlt">
                     </div>
 
                     <div class="project-info">
-                        <h3>Full Stack Platform</h3>
-                        <p>
+                        <h3 data-i18n="platformTitle">Full Stack Platform</h3>
+                        <p data-i18n="platformDescription">
                             A web application integrating
                             frontend and backend services
                             with business-oriented features.
@@ -196,7 +202,7 @@
                         <a href="https://github.com/gabismenezzes"
                            target="_blank"
                            rel="noopener noreferrer">
-                            View project →
+                            <span data-i18n="viewProject">View project →</span>
                         </a>
                     </div>
                 </article>
@@ -204,12 +210,13 @@
                 <article class="project-card">
                     <div class="project-image">
                         <img src="assets/projects/microservices.png"
-                             alt="Microservices architecture">
+                             alt="Microservices architecture"
+                             data-i18n-alt="microservicesImageAlt">
                     </div>
 
                     <div class="project-info">
-                        <h3>Distributed Systems</h3>
-                        <p>
+                        <h3 data-i18n="microservicesTitle">Distributed Systems</h3>
+                        <p data-i18n="microservicesDescription">
                             A microservices demonstration
                             featuring asynchronous communication
                             and message processing.
@@ -219,7 +226,7 @@
                         <a href="https://github.com/gabismenezzes"
                            target="_blank"
                            rel="noopener noreferrer">
-                            View project →
+                            <span data-i18n="viewProject">View project →</span>
                         </a>
                     </div>
                 </article>
@@ -230,17 +237,17 @@
 
         <section id="experience" class="section container">
 
-            <span class="eyebrow">PROFESSIONAL JOURNEY</span>
+            <span class="eyebrow" data-i18n="experienceEyebrow">PROFESSIONAL JOURNEY</span>
 
-            <h2>Experience & Education.</h2>
+            <h2 data-i18n="experienceTitle">Experience & Education.</h2>
 
             <div class="timeline">
 
                 <article>
-                    <span>2023 — Present</span>
-                    <h3>Software Developer</h3>
+                    <span data-i18n="currentSince">2023 — Present</span>
+                    <h3 data-i18n="jobTitle">Software Developer</h3>
                     <p>Cercred Soluções</p>
-                    <p>
+                    <p data-i18n="experienceDescription">
                         Software development, .NET applications,
                         integrations, APIs and automation.
                     </p>
@@ -248,13 +255,13 @@
 
                 <article>
                     <span>2024</span>
-                    <h3>Systems Analysis and Development</h3>
+                    <h3 data-i18n="degreeSystems">Systems Analysis and Development</h3>
                     <p>Centro Universitário Vianna Júnior</p>
                 </article>
 
                 <article>
-                    <span>Expected 2027</span>
-                    <h3>MBA in Software Engineering</h3>
+                    <span data-i18n="expected2027">Expected 2027</span>
+                    <h3 data-i18n="degreeMba">MBA in Software Engineering</h3>
                     <p>USP/ESALQ</p>
                 </article>
 
@@ -264,18 +271,18 @@
 
         <section id="contact" class="section contact container">
 
-            <span class="eyebrow">CONTACT</span>
+            <span class="eyebrow" data-i18n="contactEyebrow">CONTACT</span>
 
-            <h2>Let's build something great.</h2>
+            <h2 data-i18n="contactTitle">Let's build something great.</h2>
 
-            <p>
+            <p data-i18n="contactDescription">
                 Interested in working together?
                 Feel free to connect with me.
             </p>
 
             <a class="button primary"
                href="mailto:YOUR_EMAIL@example.com">
-                Send me an email
+                <span data-i18n="emailButton">Send me an email</span>
             </a>
 
             <div class="social-links">
@@ -293,7 +300,7 @@
     </main>
 
     <footer>
-        <p>© <span id="year"></span> Gabriella Silva. All rights reserved.</p>
+        <p>© <span id="year"></span> Gabriella Silva. <span data-i18n="copyright">All rights reserved.</span></p>
     </footer>
 
 </body>
