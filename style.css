@@ -128,14 +128,30 @@ h1 {
     margin: 20px 0;
 }
 
-h1 span {
+h1 .hero-name {
     color: var(--primary);
 }
 
 .hero-content > p,
-.section > p {
+.section > p,
+.about-copy p {
     color: var(--muted);
     max-width: 650px;
+}
+
+.hero-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.about-copy {
+    display: grid;
+    gap: 14px;
+    max-width: 800px;
 }
 
 .hero-buttons {
@@ -181,11 +197,16 @@ h1 span {
 }
 
 .skills-grid,
-.projects-grid {
+.projects-grid,
+.education-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 18px;
     margin-top: 35px;
+}
+
+.education-grid {
+    grid-template-columns: repeat(2, 1fr);
 }
 
 .skill-card,
@@ -211,18 +232,6 @@ h1 span {
 
 .project-card {
     padding: 0;
-    overflow: hidden;
-}
-
-.project-image {
-    height: 180px;
-    background: #202638;
-}
-
-.project-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
 }
 
 .project-info {
@@ -241,14 +250,60 @@ h1 span {
     font-weight: bold;
 }
 
+.project-info ul,
+.timeline ul {
+    margin: 12px 0 0;
+    padding-left: 20px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.project-info li + li,
+.timeline li + li {
+    margin-top: 8px;
+}
+
 .timeline {
     display: grid;
     gap: 15px;
 }
 
+.timeline article h3 {
+    margin: 8px 0;
+}
+
+.timeline .experience-company {
+    color: var(--text);
+    font-weight: bold;
+}
+
+.timeline article > p:not(.experience-company) {
+    margin-top: 8px;
+}
+
 .timeline article > span {
     color: var(--primary);
     font-size: 13px;
+}
+
+.education-grid article > span {
+    color: var(--primary);
+    font-size: 13px;
+}
+
+.education-grid h3 {
+    margin: 8px 0;
+}
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.contact-links a {
+    overflow-wrap: anywhere;
 }
 
 .contact {
@@ -297,7 +352,8 @@ footer {
 
 @media (max-width: 520px) {
     .skills-grid,
-    .projects-grid {
+    .projects-grid,
+    .education-grid {
         grid-template-columns: 1fr;
     }
 
