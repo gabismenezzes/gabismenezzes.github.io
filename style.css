@@ -238,16 +238,22 @@ h1 .hero-name {
     padding: 22px;
 }
 
-.project-info span {
+.project-info > span {
     display: block;
     color: var(--primary);
     font-size: 12px;
     margin: 14px 0;
 }
 
-.project-info a {
+.project-info > a {
     font-size: 14px;
     font-weight: bold;
+}
+
+.highlight-link {
+    display: inline-block;
+    margin-top: 16px;
+    color: var(--primary);
 }
 
 .project-info ul,
@@ -261,6 +267,73 @@ h1 .hero-name {
 .project-info li + li,
 .timeline li + li {
     margin-top: 8px;
+}
+
+.language-breakdown {
+    margin-top: 22px;
+}
+
+.language-breakdown h4 {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.language-bar {
+    display: flex;
+    height: 10px;
+    overflow: hidden;
+    border-radius: 5px;
+}
+
+.language-bar .language-blade { flex: 26.1; }
+.language-bar .language-css { flex: 21.2; }
+.language-bar .language-php { flex: 18.7; }
+.language-bar .language-shell { flex: 12; }
+.language-bar .language-powershell { flex: 10.1; }
+.language-bar .language-javascript { flex: 7.3; }
+.language-bar .language-other { flex: 4.6; }
+
+.language-blade { background: #ff554c; }
+.language-css { background: #6e35a0; }
+.language-php { background: #526197; }
+.language-shell { background: #80d94b; }
+.language-powershell { background: #00285e; }
+.language-javascript { background: #f5df4d; }
+.language-other { background: #eeeeee; }
+
+.project-info .language-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 12px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.project-info .language-list li {
+    display: grid;
+    grid-template-columns: 9px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+}
+
+.project-info .language-list li + li {
+    margin-top: 0;
+}
+
+.language-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.language-list strong {
+    color: var(--text);
+}
+
+.language-list span:last-child {
+    color: var(--muted);
 }
 
 .timeline {
