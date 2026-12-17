@@ -10,7 +10,7 @@ const translations = {
         metaDescription: "Maria Gabriella Silva Menezes — Full Stack Developer with experience in React, Angular, C#/.NET, and software modernization.",
         navAbout: "About",
         navSkills: "Skills",
-        navHighlights: "Highlights",
+        navProjects: "Projects",
         navExperience: "Experience",
         navEducation: "Education",
         navContact: "Contact",
@@ -64,6 +64,12 @@ const translations = {
         repoLanguages: "Repository languages",
         otherLanguage: "Other",
         visitCercredSite: "Visit cercred.com.br →",
+        githubProjectsTitle: "Projects on GitHub",
+        repositoriesLoading: "Loading repositories…",
+        repositoriesError: "Repositories could not be loaded right now. Please try again later.",
+        repositoriesEmpty: "No public repositories found.",
+        allRepositories: "See all repositories on GitHub →",
+        viewRepository: "View repository →",
         experienceEyebrow: "PROFESSIONAL EXPERIENCE",
         experienceTitle: "Where I've contributed.",
         cercredDates: "Jan 2023 — Present",
@@ -107,7 +113,7 @@ const translations = {
         metaDescription: "Maria Gabriella Silva Menezes — Desenvolvedora Full Stack com experiência em React, Angular, C#/.NET e modernização de sistemas.",
         navAbout: "Sobre",
         navSkills: "Competências",
-        navHighlights: "Destaques",
+        navProjects: "Projetos",
         navExperience: "Experiência",
         navEducation: "Formação",
         navContact: "Contato",
@@ -161,6 +167,12 @@ const translations = {
         repoLanguages: "Linguagens utilizadas nos repositórios",
         otherLanguage: "Outros",
         visitCercredSite: "Acessar cercred.com.br →",
+        githubProjectsTitle: "Projetos no GitHub",
+        repositoriesLoading: "Carregando repositórios…",
+        repositoriesError: "Não foi possível carregar os repositórios agora. Tente novamente mais tarde.",
+        repositoriesEmpty: "Nenhum repositório público encontrado.",
+        allRepositories: "Ver todos os repositórios no GitHub →",
+        viewRepository: "Ver repositório →",
         experienceEyebrow: "EXPERIÊNCIA PROFISSIONAL",
         experienceTitle: "Minha trajetória profissional.",
         cercredDates: "Jan/2023 — Atual",
@@ -246,9 +258,98 @@ function setLanguage(language, savePreference) {
     if (savePreference) {
         window.localStorage.setItem(languagePreferenceKey, language);
     }
+
+    renderGitHubRepositories();
+}
+
+let githubRepositories = null;
+
+function renderGitHubRepositories() {
+    const repositoryList = document.getElementById("github-projects-list");
+    const repositoryStatus = document.getElementById("repository-status");
+
+    if (!repositoryList || !repositoryStatus || !githubRepositories) {
+        return;
+    }
+
+    const language = document.documentElement.lang === "pt-BR" ? "pt" : "en";
+    const dictionary = translations[language];
+    repositoryList.replaceChildren();
+
+    if (githubRepositories.length === 0) {
+        repositoryStatus.textContent = dictionary.repositoriesEmpty;
+        return;
+    }
+
+    githubRepositories.forEach((repository) => {
+        const card = document.createElement("article");
+        card.className = "project-card";
+
+        const info = document.createElement("div");
+        info.className = "project-info";
+
+        const title = document.createElement("h3");
+        title.textContent = repository.name;
+
+        const description = document.createElement("p");
+        description.textContent = repository.description || (language === "pt" ? "Repositório público no GitHub." : "Public GitHub repository.");
+
+        const metadata = document.createElement("span");
+        metadata.textContent = repository.language || (language === "pt" ? "Código" : "Code");
+
+        const link = document.createElement("a");
+        link.className = "highlight-link";
+        link.href = repository.html_url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = dictionary.viewRepository;
+
+        info.append(title, description, metadata, link);
+        card.append(info);
+        repositoryList.append(card);
+    });
+
+    repositoryStatus.textContent = "";
+}
+
+async function loadGitHubRepositories() {
+    const repositoryStatus = document.getElementById("repository-status");
+
+    if (!repositoryStatus) {
+        return;
+    }
+
+    try {
+        const repositories = [];
+        let page = 1;
+        let hasMorePages = true;
+
+        while (hasMorePages) {
+            const response = await fetch(`https://api.github.com/users/gabismenezzes/repos?per_page=100&page=${page}&sort=updated`, {
+                headers: { Accept: "application/vnd.github+json" }
+            });
+
+            if (!response.ok) {
+                throw new Error(`GitHub API responded with ${response.status}`);
+            }
+
+            const pageRepositories = await response.json();
+            repositories.push(...pageRepositories);
+            hasMorePages = pageRepositories.length === 100;
+            page += 1;
+        }
+
+        githubRepositories = repositories;
+        renderGitHubRepositories();
+    } catch (error) {
+        const language = document.documentElement.lang === "pt-BR" ? "pt" : "en";
+        repositoryStatus.textContent = translations[language].repositoriesError;
+        console.error("Unable to load GitHub repositories:", error);
+    }
 }
 
 setLanguage(getInitialLanguage(), false);
+loadGitHubRepositories();
 
 if (languageToggle) {
     languageToggle.addEventListener("click", () => {
